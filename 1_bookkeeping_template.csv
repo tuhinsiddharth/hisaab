@@ -1,0 +1,17 @@
+date,type,crop,party,qty_kg,amount,due_date,paid_date
+2026-03-03,procurement,turmeric,Members,4000,380000,,
+2026-03-10,procurement,turmeric,Members,3500,336000,,
+2026-03-12,wastage,turmeric,,80,,,
+2026-03-15,expense,turmeric,Transport,,9500,,
+2026-03-20,sale,turmeric,Spice trader A,3800,448400,2026-04-19,2026-05-04
+2026-03-28,expense,,Staff and office,,38000,,
+2026-03-31,expense,turmeric,Storage,,14000,,
+2026-04-05,loan_repayment,,Co-op bank,,15000,,
+2026-04-08,sale,turmeric,Retail buyer D,3500,420000,2026-04-23,2026-04-22
+2026-04-10,grant,,Equity grant,,100000,,
+2026-04-12,procurement,ragi,Members,5000,190000,,
+2026-04-20,sale,ragi,Millet processor C,4900,225400,2026-05-20,
+2026-04-28,expense,,Staff and office,,38000,,
+2026-05-05,loan_repayment,,Co-op bank,,15000,,
+2026-05-28,expense,,Staff and office,,38000,,
+2026-05-30,expense,turmeric,Storage,,14000,,

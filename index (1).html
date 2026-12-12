@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hisaab – an FPO’s own books, made readable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martel:wght@700;800&family=Mukta:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9ECF2; --card:#FBFCFE; --ink:#1C2440; --soft:#59627D; --line:#D5DAE5;
+  --brand:#25356B; --on-brand:#FFFFFF; --turmeric:#E0A322; --tw:#FBEFD2; --tw-ink:#7A5208;
+  --leaf:#2E7A4E; --lw:#DDEFE3; --madder:#B23B2E; --mw:#F7E1DD; --focus:#2F5BD3;
+  --sans:"Mukta","Hind Siliguri",system-ui,"Segoe UI",Roboto,sans-serif;
+  --serif:"Martel","Hind Siliguri",Georgia,"Times New Roman",serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121626; --card:#1B2135; --ink:#E8EBF5; --soft:#A6AEC6; --line:#2C3450;
+    --brand:#3A4E95; --on-brand:#FFFFFF; --turmeric:#F0B84A; --tw:#3A2F15; --tw-ink:#F3CC7A;
+    --leaf:#63BF8A; --lw:#1E3A2A; --madder:#E8786B; --mw:#3F2420; --focus:#8FB0FF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121626; --card:#1B2135; --ink:#E8EBF5; --soft:#A6AEC6; --line:#2C3450;
+  --brand:#3A4E95; --on-brand:#FFFFFF; --turmeric:#F0B84A; --tw:#3A2F15; --tw-ink:#F3CC7A;
+  --leaf:#63BF8A; --lw:#1E3A2A; --madder:#E8786B; --mw:#3F2420; --focus:#8FB0FF; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+
+/* header */
+.top{padding-top:22px;padding-bottom:16px}
+.brandrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.logo{font-family:var(--serif);font-weight:800;font-size:2.3rem;line-height:1;color:var(--brand);margin:0;letter-spacing:-.01em}
+:root[data-theme="dark"] .logo{color:var(--turmeric)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{color:var(--turmeric)}}
+.tag{color:var(--soft);margin:6px 0 0}
+.langs{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0;background:var(--card)}
+.langs button{border:0;background:transparent;padding:5px 11px;font-size:.92rem;font-weight:600;color:var(--soft)}
+.langs button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.badge{display:inline-block;margin-top:10px;background:var(--tw);color:var(--tw-ink);padding:2px 12px;border-radius:999px;font-size:.88rem;font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.roles button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;font-weight:600;line-height:1.2}
+.roles button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.roles small{display:block;font-weight:400;font-size:.78rem;opacity:.8}
+
+/* page */
+.page{background:var(--card);border-top:1px solid var(--line);min-height:60vh}
+.pagehead{padding:16px 0 12px;border-bottom:1px solid var(--line)}
+.who{font-size:.9rem;color:var(--soft)}
+.ptitle{font-weight:600;font-size:1.45rem;line-height:1.25;margin:2px 0 0}
+.en{font-size:.86rem;color:var(--soft);font-weight:400;line-height:1.3}
+.content{padding:16px 0 120px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.content>*{min-width:0}
+.card{overflow-wrap:anywhere}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.page{background:var(--bg)}
+.card h3{margin:0;font-size:1.12rem;line-height:1.3}
+.card p{margin:8px 0 0}
+.finding{font-size:1.02rem}
+.muted{color:var(--soft)}
+.small{font-size:.88rem}
+
+/* hero */
+.hero{background:var(--brand);color:var(--on-brand);border-radius:20px;padding:18px 18px 20px;border:0}
+.hero .lbl{font-weight:600;font-size:1.02rem}
+.hero .en{color:rgba(255,255,255,.75)}
+.fig{font-family:var(--serif);font-weight:800;font-size:clamp(2.5rem,10vw,3.4rem);line-height:1.05;margin:10px 0 4px;color:var(--turmeric);letter-spacing:-.01em}
+.hero .sub{opacity:.85;font-size:.92rem}
+.hero .verdict{margin:12px 0 0;font-size:1.02rem}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.kpi .v{font-family:var(--serif);font-weight:800;font-size:1.45rem;line-height:1.15}
+.kpi .k{font-size:.9rem;color:var(--soft);line-height:1.3;margin-top:4px}
+.v.neg{color:var(--madder)} .v.pos{color:var(--leaf)}
+
+.chip{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.86rem;font-weight:600}
+.chip.warn{background:var(--tw);color:var(--tw-ink)} .chip.bad{background:var(--mw);color:var(--madder)} .chip.good{background:var(--lw);color:var(--leaf)}
+.alerts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.alerts li{display:flex;gap:10px;align-items:flex-start}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:9px;flex-shrink:0}
+.dot.bad{background:var(--madder)} .dot.warn{background:var(--turmeric)}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}
+.ledger td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.ledger tr.sub td{color:var(--soft);font-size:.88rem;border-bottom:0;padding-top:0;white-space:normal;text-align:left;padding-left:0}
+.ledger tr.total td{border-bottom:3px double var(--ink);border-top:1.5px solid var(--ink);font-weight:600}
+.ledger .neg{color:var(--madder)}
+.assume{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.assume label{display:block;font-size:.86rem;color:var(--soft);line-height:1.3;margin-bottom:4px}
+.assume input{width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+details summary{cursor:pointer;font-weight:600}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin-top:10px}
+table.data{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.94rem;min-width:440px}
+table.data th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--ink);padding:6px 10px 6px 0;line-height:1.25}
+table.data td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+table.data .n{text-align:right}
+tr.late td{background:var(--mw)}
+
+/* charts */
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-family:var(--sans);fill:var(--ink)}
+.chart .lbl{font-size:17px}.chart .sm{font-size:13px}
+@media (max-width:560px){.chart .lbl{font-size:27px}.chart .sm{font-size:21px}}
+
+/* records */
+.up{display:grid;gap:10px;margin-top:10px}
+.filebtn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--soft);border-radius:14px;padding:14px;font-weight:600;cursor:pointer;text-align:center}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.btn{border:1.5px solid var(--brand);background:transparent;color:var(--brand);border-radius:12px;padding:10px 16px;font-weight:600}
+.btn.solid{background:var(--brand);color:var(--on-brand)}
+:root[data-theme="dark"] .btn:not(.solid){color:var(--ink);border-color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.solid){color:var(--ink);border-color:var(--ink)}}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px}
+.check input{width:20px;height:20px}
+.err{color:var(--madder);font-weight:500}
+.meter{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--leaf)}
+.meter.part i{background:var(--turmeric)}
+pre{background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:10px;overflow-x:auto;font-size:.8rem;line-height:1.45}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.list li span:first-child{min-width:0}
+.list li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{background:transparent;border:0;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.8rem;color:var(--soft);line-height:1.2}
+nav.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--brand);font-weight:600}
+:root[data-theme="dark"] nav.tabs button[aria-current="page"]{color:var(--turmeric)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-current="page"]{color:var(--turmeric)}}
+footer{color:var(--soft);font-size:.85rem;padding:4px 0 0}
+@media print{
+  .top .langs,.roles,nav.tabs,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  .card{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <div class="brandrow">
+    <div>
+      <h1 class="logo">Hisaab</h1>
+      <p class="tag" id="tag"></p>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en">EN</button><button data-lang="hi">हिं</button><button data-lang="bn">বাং</button>
+    </div>
+  </div>
+  <span class="badge" id="badge"></span>
+  <div class="roles" role="group" aria-label="View" id="roles"></div>
+</div>
+<main class="page">
+  <div class="wrap">
+    <div class="pagehead" id="pagehead"></div>
+    <div class="content" id="content"></div>
+  </div>
+</main>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="in" id="tabsIn"></div></nav>
+
+<script id="core">
+/* ================= core logic (no DOM) ================= */
+const DAY=86400000;
+function toT(s){ if(s==null) return null; s=String(s).trim(); if(!s) return null;
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return Date.UTC(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/); if(m){ let y=+m[3]; if(y<100) y+=2000; return Date.UTC(y,+m[2]-1,+m[1]); }
+  const mon={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{2,4})/); if(m&&mon[m[2].toLowerCase()]!==undefined){ let y=+m[3]; if(y<100) y+=2000; return Date.UTC(y,mon[m[2].toLowerCase()],+m[1]); }
+  return NaN; }
+function iso(t){ return new Date(t).toISOString().slice(0,10); }
+function monthKey(t){ return iso(t).slice(0,7); }
+function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }; }
+
+function sampleRows(){
+  const r=rng(7), rows=[]; const asOf=Date.UTC(2026,10,30);
+  const plan={
+    turmeric:{buy:95,sell:118,due:30,months:{'2026-02':18000,'2026-03':25000,'2026-04':12000},lag:[0,30,60,90],loss:.02,
+      buyers:[['Spice trader A, Kolkata',46,.85],['Retail buyer D, online',-2,.15]]},
+    ragi:{buy:38,sell:46,due:30,months:{'2025-12':10000,'2026-01':6000,'2026-10':8000,'2026-11':14000},lag:[0,30],loss:.01,
+      buyers:[['Millet processor C, Jamshedpur',9,1]]},
+    tomato:{buy:12,sell:13.4,due:7,months:{'2025-12':9000,'2026-01':15000,'2026-02':14000,'2026-03':8000},lag:[0],loss:.09,
+      buyers:[['Mandi agent B, Ranchi',1,1]]}
+  };
+  for(const [crop,p] of Object.entries(plan)){
+    for(const [mk,qty] of Object.entries(p.months)){
+      const [y,m]=mk.split('-').map(Number);
+      for(const day of [3,10,17,24]){
+        const t=Date.UTC(y,m-1,day+Math.floor(r()*3));
+        const q=Math.round(qty/4*(0.85+r()*0.3)/10)*10;
+        const rate=p.buy*(0.96+r()*0.08);
+        rows.push({date:t,type:'procurement',crop,party:'Members',qty:q,amount:Math.round(q*rate)});
+        const lossQ=Math.round(q*p.loss);
+        if(lossQ>0) rows.push({date:t+5*DAY,type:'wastage',crop,party:'',qty:lossQ,amount:0});
+        const sellQ=q-lossQ, lag=p.lag[Math.floor(r()*p.lag.length)];
+        const st=t+(6+Math.floor(r()*8))*DAY+lag*DAY;
+        if(st>asOf) continue;
+        const pick=r(); let acc=0, buyer=p.buyers[0];
+        for(const b of p.buyers){ acc+=b[2]; if(pick<=acc){buyer=b;break;} }
+        const amt=Math.round(sellQ*p.sell*(0.95+r()*0.1));
+        const due=st+p.due*DAY;
+        let paid=due+(buyer[1]+Math.round((r()-0.4)*10))*DAY; if(paid<st) paid=st;
+        rows.push({date:st,type:'sale',crop,party:buyer[0],qty:sellQ,amount:amt,due,paid:paid>asOf?null:paid});
+        rows.push({date:st,type:'expense',crop,party:'Transport',qty:0,amount:Math.round(amt*0.018)});
+      }
+    }
+  }
+  for(let i=0;i<12;i++){
+    const y=2025+(i>0?1:0), m=(11+i)%12;
+    rows.push({date:Date.UTC(y,m,28),type:'expense',crop:'',party:'Staff and office',qty:0,amount:38000});
+    rows.push({date:Date.UTC(y,m,5),type:'loan_repayment',crop:'',party:'Co-op bank',qty:0,amount:15000});
+    if(m>=2&&m<=7) rows.push({date:Date.UTC(y,m,28),type:'expense',crop:'turmeric',party:'Storage',qty:0,amount:14000});
+  }
+  rows.push({date:Date.UTC(2026,0,15),type:'grant',crop:'',party:'Equity grant',qty:0,amount:300000});
+  return rows.sort((a,b)=>a.date-b.date);
+}
+
+function sampleBank(rows){
+  const r=rng(11), lines=[]; let skipped=false;
+  for(const x of rows){
+    const j=Math.floor(r()*3)*DAY;
+    if(x.type==='sale'&&x.paid!==null){
+      if(!skipped&&x.party.startsWith('Spice')&&x.paid>Date.UTC(2026,5,1)){ skipped=true; continue; }
+      lines.push({date:x.paid+j,desc:'NEFT CR '+x.party.split(',')[0],amt:x.amount});
+    } else if(x.type==='procurement') lines.push({date:x.date+j,desc:'UPI DR member payout',amt:-x.amount});
+    else if(x.type==='expense') lines.push({date:x.date+j,desc:'DR '+x.party,amt:-x.amount});
+    else if(x.type==='loan_repayment') lines.push({date:x.date,desc:'EMI co-op bank',amt:-x.amount});
+    else if(x.type==='grant'||x.type==='loan_received') lines.push({date:x.date+DAY,desc:'CR '+x.party,amt:x.amount});
+  }
+  lines.push({date:Date.UTC(2026,7,12),desc:'UPI CR retail customer',amt:62500});
+  lines.push({date:Date.UTC(2026,8,3),desc:'Cash withdrawal, ATM',amt:-48000});
+  lines.push({date:Date.UTC(2026,9,21),desc:'Cash withdrawal, self',amt:-35000});
+  return lines.sort((a,b)=>a.date-b.date);
+}
+
+function parseCSV(text){
+  const out=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; if(row.some(x=>x.trim()!=='')) out.push(row); row=[]; }
+    else f+=c; }
+  row.push(f); if(row.some(x=>x.trim()!=='')) out.push(row);
+  return out;
+}
+const num=s=>{ if(s==null||String(s).trim()==='') return 0; return Number(String(s).replace(/[₹,\s]/g,'').replace(/^\((.*)\)$/,'-$1')); };
+const TYPES=['procurement','sale','wastage','expense','loan_repayment','loan_received','grant'];
+
+function rowsFromCSV(text){
+  const grid=parseCSV(text.replace(/^\uFEFF/,''));
+  if(grid.length<2) return {error:'empty'};
+  const head=grid[0].map(h=>h.trim().toLowerCase());
+  const col=n=>head.indexOf(n);
+  for(const need of ['date','type','amount']) if(col(need)<0) return {error:'header',col:need};
+  const rows=[], bad=[];
+  grid.slice(1).forEach((g,i)=>{
+    const get=n=>col(n)>=0?(g[col(n)]||'').trim():'';
+    const type=get('type').toLowerCase(), date=toT(get('date'));
+    const r={date,type,crop:get('crop').toLowerCase(),party:get('party'),qty:num(get('qty_kg')),amount:num(get('amount')),due:toT(get('due_date')),paid:toT(get('paid_date'))};
+    const line=i+2;
+    if(!TYPES.includes(type)||date===null||isNaN(date)||isNaN(r.amount)||isNaN(r.qty)){bad.push(line);return;}
+    if((type==='sale'||type==='procurement')&&(!r.crop||!r.qty||!r.amount)){bad.push(line);return;}
+    if(type==='wastage'&&(!r.crop||!r.qty)){bad.push(line);return;}
+    if(type==='sale'&&(r.due===null||isNaN(r.due))) r.due=date;
+    if(r.paid!==null&&isNaN(r.paid)) r.paid=null;
+    rows.push(r);
+  });
+  if(bad.length) return {error:'rows',rows:bad};
+  if(!rows.length) return {error:'empty'};
+  return {rows:rows.sort((a,b)=>a.date-b.date)};
+}
+
+function bankFromCSV(text){
+  const grid=parseCSV(text.replace(/^\uFEFF/,''));
+  if(grid.length<2) return {error:'empty'};
+  const head=grid[0].map(h=>h.trim().toLowerCase());
+  const find=list=>head.findIndex(h=>list.some(k=>h===k||h.startsWith(k)));
+  const cD=find(['date','txn date','transaction date','value date','tran date']);
+  const cN=find(['description','narration','particulars','remarks','details']);
+  const cC=find(['credit','deposit','cr amount','cr']);
+  const cW=find(['debit','withdrawal','dr amount','dr']);
+  const cA=find(['amount']);
+  const cB=find(['balance','closing balance']);
+  if(cD<0||(cA<0&&(cC<0||cW<0))) return {error:'bankheader'};
+  const lines=[], bad=[];
+  grid.slice(1).forEach((g,i)=>{
+    const d=toT(g[cD]); let amt;
+    if(cC>=0&&cW>=0) amt=num(g[cC])-num(g[cW]); else amt=num(g[cA]);
+    if(d===null||isNaN(d)||isNaN(amt)){ bad.push(i+2); return; }
+    if(amt===0) return;
+    lines.push({date:d,desc:cN>=0?(g[cN]||'').trim():'',amt,bal:cB>=0?num(g[cB]):null});
+  });
+  if(bad.length>Math.max(3,grid.length*0.2)) return {error:'rows',rows:bad};
+  if(!lines.length) return {error:'empty'};
+  lines.sort((a,b)=>a.date-b.date);
+  let opening=null; const f=lines[0]; if(f.bal!==null&&!isNaN(f.bal)) opening=f.bal-f.amt;
+  return {lines,opening};
+}
+
+function bankFromMT940(text){
+  const ls=text.replace(/\r/g,'').split('\n'); const out=[]; let cur=null,opening=null,narr=false;
+  for(const raw of ls){ const l=raw.trim(); if(!l) continue; let m;
+    if((m=l.match(/^:60[FM]:([CD])(\d{6})([A-Z]{3})([\d,.]+)/))){ if(opening===null){ const v=parseFloat(m[4].replace(',','.')); opening=m[1]==='D'?-v:v; } narr=false; continue; }
+    if((m=l.match(/^:61:(\d{6})(\d{4})?(R?[CD])([A-Z])?([\d,.]+)/))){
+      const y=2000+ +m[1].slice(0,2), mo=+m[1].slice(2,4), d=+m[1].slice(4,6);
+      let v=parseFloat(m[5].replace(',','.')); if(m[3]==='D'||m[3]==='RC') v=-v;
+      cur={date:Date.UTC(y,mo-1,d),desc:'',amt:v,bal:null}; out.push(cur); narr=false; continue; }
+    if(l.startsWith(':86:')){ if(cur) cur.desc=l.slice(4).trim(); narr=true; continue; }
+    if(/^:\d{2}[A-Z]?:/.test(l)||l.startsWith('-}')||l.startsWith('{')){ narr=false; continue; }
+    if(narr&&cur) cur.desc+=' '+l; }
+  const lines=out.filter(x=>!isNaN(x.date)&&!isNaN(x.amt)&&x.amt!==0).sort((a,b)=>a.date-b.date);
+  return lines.length?{lines,opening}:{error:'empty'};
+}
+function bankFromCAMT(text){
+  let doc; try{ doc=new DOMParser().parseFromString(text,'application/xml'); }catch(e){ return {error:'bankheader'}; }
+  if(doc.getElementsByTagName('parsererror').length) return {error:'bankheader'};
+  const q=(el,n)=>Array.from(el.getElementsByTagNameNS('*',n));
+  const lines=[];
+  for(const e of q(doc,'Ntry')){
+    const a=q(e,'Amt')[0], ind=q(e,'CdtDbtInd')[0]; if(!a||!ind) continue;
+    let v=parseFloat(a.textContent); if(ind.textContent.trim()==='DBIT') v=-v;
+    const bd=q(e,'BookgDt')[0]||q(e,'ValDt')[0]; const dt=bd?(q(bd,'Dt')[0]||q(bd,'DtTm')[0]):null;
+    const d=dt?toT(dt.textContent):NaN; const info=q(e,'AddtlNtryInf')[0]||q(e,'Ustrd')[0];
+    if(isNaN(v)||d===null||isNaN(d)||v===0) continue;
+    lines.push({date:d,desc:info?info.textContent.trim():'',amt:v,bal:null}); }
+  let opening=null;
+  for(const b of q(doc,'Bal')){ const cd=q(b,'Cd')[0]; if(cd&&cd.textContent.trim()==='OPBD'){ const a=q(b,'Amt')[0],ind=q(b,'CdtDbtInd')[0]; if(a) opening=parseFloat(a.textContent)*(ind&&ind.textContent.trim()==='DBIT'?-1:1); break; } }
+  lines.sort((a,b)=>a.date-b.date);
+  return lines.length?{lines,opening}:{error:'empty'};
+}
+function bankFromAny(text){
+  const s=text.replace(/^\uFEFF/,'');
+  if(/:61:/.test(s)&&/:(20|25|60F):/.test(s)) return Object.assign(bankFromMT940(s),{fmt:'MT940'});
+  if(/BkToCstmrStmt|camt\.05[23]/.test(s)) return Object.assign(bankFromCAMT(s),{fmt:'CAMT.053'});
+  return Object.assign(bankFromCSV(s),{fmt:'CSV'});
+}
+
+function reconcile(rows,bank,asOf){
+  if(!bank||!bank.length) return null;
+  const book=[];
+  for(const x of rows){
+    if(x.type==='sale'&&x.paid!==null&&x.paid<=asOf) book.push({t:x.paid,v:x.amount,label:x.party||'Sale'});
+    else if(x.type==='procurement') book.push({t:x.date,v:-x.amount,label:'Members, '+x.crop});
+    else if(x.type==='expense') book.push({t:x.date,v:-x.amount,label:x.party||'Expense'});
+    else if(x.type==='loan_repayment') book.push({t:x.date,v:-x.amount,label:x.party||'Instalment'});
+    else if(x.type==='grant'||x.type==='loan_received') book.push({t:x.date,v:x.amount,label:x.party||x.type});
+  }
+  const first=Math.min(...book.map(b=>b.t)), last=asOf;
+  const used=new Array(bank.length).fill(false);
+  let mv=0,tv=0; const booksOnly=[];
+  for(const b of book){ tv+=Math.abs(b.v); let best=-1,bd=Infinity;
+    for(let i=0;i<bank.length;i++){ if(used[i]) continue; const l=bank[i];
+      if(Math.abs(l.amt-b.v)>1) continue; const dd=Math.abs(l.date-b.t); if(dd<=6*DAY&&dd<bd){bd=dd;best=i;} }
+    if(best>=0){used[best]=true; mv+=Math.abs(b.v);} else booksOnly.push(b); }
+  const bankOnly=bank.filter((l,i)=>!used[i]&&l.date>=first-3*DAY&&l.date<=last+3*DAY);
+  return {pct:tv?mv/tv:0,booksOnly,bankOnly};
+}
+
+function analyse(rows,o,bank){
+  const asOf=Math.max(...rows.map(r=>r.date));
+  const start=Math.min(...rows.map(r=>r.date));
+  const winStart=Math.max(start,asOf-364*DAY);
+  const inWin=t=>t!==null&&t>=winStart&&t<=asOf;
+  const ev=[];
+  for(const r of rows){
+    if(r.type==='sale'){ if(r.paid!==null&&r.paid<=asOf) ev.push({t:r.paid,v:r.amount,op:true}); }
+    else if(r.type==='procurement'||r.type==='expense') ev.push({t:r.date,v:-r.amount,op:true});
+    else if(r.type==='loan_repayment') ev.push({t:r.date,v:-r.amount,op:false});
+    else if(r.type==='loan_received'||r.type==='grant') ev.push({t:r.date,v:r.amount,op:false});
+  }
+  const balanceNow=o.open+ev.reduce((s,e)=>s+e.v,0);
+  const months=[]; { const d=new Date(asOf); let y=d.getUTCFullYear(), m=d.getUTCMonth();
+    for(let i=0;i<12;i++){ months.unshift(`${y}-${String(m+1).padStart(2,'0')}`); m--; if(m<0){m=11;y--;} } }
+  const usable=months.filter(k=>k>=monthKey(start));
+  const surplus=Object.fromEntries(usable.map(k=>[k,0]));
+  for(const e of ev) if(e.op){ const k=monthKey(e.t); if(k in surplus) surplus[k]+=e.v; }
+  const existingEMI=rows.filter(r=>r.type==='loan_repayment'&&r.date>asOf-92*DAY).reduce((s,r)=>s+r.amount,0)/3;
+
+  const crops={}; const C=c=>crops[c]||(crops[c]={sales:0,soldKg:0,lostKg:0,buyKg:0,buyAmt:0,exp:0});
+  let paidMembers=0;
+  for(const r of rows) if(r.type==='procurement'){ const c=C(r.crop); c.buyKg+=r.qty; c.buyAmt+=r.amount; if(inWin(r.date)) paidMembers+=r.amount; }
+  for(const r of rows){ if(!inWin(r.date)) continue;
+    if(r.type==='sale'){ const c=C(r.crop); c.sales+=r.amount; c.soldKg+=r.qty; }
+    if(r.type==='wastage') C(r.crop).lostKg+=r.qty;
+    if(r.type==='expense'&&r.crop) C(r.crop).exp+=r.amount; }
+  const allSold={},allLost={};
+  for(const r of rows){ if(r.type==='sale') allSold[r.crop]=(allSold[r.crop]||0)+r.qty; if(r.type==='wastage') allLost[r.crop]=(allLost[r.crop]||0)+r.qty; }
+  const cropList=Object.entries(crops).filter(([,c])=>c.sales>0||c.buyKg>0).map(([name,c])=>{
+    const rate=c.buyKg?c.buyAmt/c.buyKg:0, cogs=rate*(c.soldKg+c.lostKg), profit=c.sales-cogs-c.exp;
+    const stockKg=Math.max(0,c.buyKg-(allSold[name]||0)-(allLost[name]||0));
+    return {name,sales:c.sales,profit,margin:c.sales?profit/c.sales:0,wastePct:(c.soldKg+c.lostKg)?c.lostKg/(c.soldKg+c.lostKg):0,stockKg,stockVal:stockKg*rate,soldKg:c.soldKg,lostKg:c.lostKg};
+  }).sort((a,b)=>b.profit-a.profit);
+  const cropProfit=cropList.reduce((s,c)=>s+c.profit,0), cropSales=cropList.reduce((s,c)=>s+c.sales,0);
+  const totalWaste=cropList.reduce((s,c)=>s+c.lostKg,0)/Math.max(1,cropList.reduce((s,c)=>s+c.soldKg+c.lostKg,0));
+  const fixedYear=rows.filter(r=>r.type==='expense'&&!r.crop&&inWin(r.date)).reduce((s,r)=>s+r.amount,0);
+  const emiYear=rows.filter(r=>r.type==='loan_repayment'&&inWin(r.date)).reduce((s,r)=>s+r.amount,0);
+  const leftover=cropProfit-fixedYear-emiYear;
+  const cushion=Math.max(0,leftover*(1-o.stress)), atRisk=cushion*o.share;
+  const margin=cropSales?cropProfit/cropSales:0;
+  const priceLoss=Math.max(0,1-(1+margin)*(1-o.priceFall)), interest=o.rate*o.tenure/12, costPerRupee=priceLoss+interest;
+  const carry=costPerRupee>0?atRisk/costPerRupee:0;
+  let peakBuy=0; const procs=rows.filter(r=>r.type==='procurement'&&inWin(r.date));
+  for(const p of procs){ const t=procs.filter(q=>q.date>=p.date&&q.date<p.date+91*DAY).reduce((x,q)=>x+q.amount,0); if(t>peakBuy) peakBuy=t; }
+  const marginCap=peakBuy*0.75;
+  const limit=leftover<=0?0:Math.floor(Math.min(carry,marginCap)/10000)*10000;
+
+  const by={};
+  for(const r of rows){ if(r.type!=='sale') continue; const nm=r.party||'Unnamed buyer';
+    const b=by[nm]||(by[nm]={name:nm,sales:0,delays:[],unpaid:0});
+    if(inWin(r.date)) b.sales+=r.amount;
+    if(r.paid!==null&&r.paid<=asOf) b.delays.push((r.paid-r.due)/DAY); else b.unpaid+=r.amount; }
+  const buyers=Object.values(by).map(b=>({name:b.name,sales:b.sales,unpaid:b.unpaid,avgLate:b.delays.length?b.delays.reduce((a,c)=>a+c,0)/b.delays.length:0})).sort((a,b)=>b.avgLate-a.avgLate);
+  const lateOf=Object.fromEntries(buyers.map(b=>[b.name,b.avgLate]));
+  const owed=buyers.reduce((s,b)=>s+b.unpaid,0);
+  const topBuyerShare=cropSales?Math.max(...buyers.map(b=>b.sales))/cropSales:0;
+  const wDelay=(()=>{ let s=0,w=0; for(const b of buyers){ s+=b.avgLate*b.sales; w+=b.sales; } return w?s/w:0; })();
+
+  const weeks=13, wk=new Array(weeks).fill(0);
+  const put=(t,v)=>{ const w=Math.floor((t-asOf)/(7*DAY)); if(w>=0&&w<weeks) wk[w]+=v; };
+  for(const r of rows) if(r.type==='sale'&&(r.paid===null||r.paid>asOf)) put(Math.max(asOf+3*DAY,r.due+Math.max(0,lateOf[r.party||'Unnamed buyer']||0)*DAY),r.amount);
+  const lastYear=start<=asOf-357*DAY;
+  if(lastYear) for(const r of rows){ const sh=t=>t+364*DAY;
+    if(r.type==='procurement'||(r.type==='expense'&&r.crop)) put(sh(r.date),-r.amount);
+    if(r.type==='sale'&&r.paid!==null){ const t=sh(r.paid); if(t>asOf) put(t,r.amount); } }
+  const fixedMonthly=rows.filter(r=>r.type==='expense'&&!r.crop&&r.date>asOf-92*DAY).reduce((s,r)=>s+r.amount,0)/3;
+  for(let w=0;w<weeks;w++) wk[w]-=(fixedMonthly+existingEMI)*12/52;
+  const path=[{t:asOf,b:balanceNow}]; let bal=balanceNow;
+  for(let w=0;w<weeks;w++){ bal+=wk[w]; path.push({t:asOf+(w+1)*7*DAY,b:bal}); }
+  let low=path[0]; for(const p of path) if(p.b<low.b) low=p;
+  const buffer=fixedMonthly+existingEMI;
+  const need=Math.max(0,Math.ceil((buffer-low.b)/10000)*10000);
+  const recon=reconcile(rows,bank,asOf);
+
+  return {asOf,start,balanceNow,usable,surplus,existingEMI,cropList,cropProfit,cropSales,totalWaste,fixedYear,emiYear,leftover,cushion,atRisk,margin,priceLoss,interest,costPerRupee,carry,peakBuy,marginCap,limit,
+    buyers,owed,topBuyerShare,wDelay,path,low,buffer,need,fixedMonthly,lastYear,paidMembers,recon};
+}
+</script>
+
+<script>
+/* ================= language ================= */
+const T={
+en:{fm_h:'Supported formats',fm_up:'Upload',fm_down:'Download',fm_now:'Works now',fm_plan:'Planned',fm_books:'Bookkeeping export',fm_bank:'Bank statement',fm_lend:'Lender summary',fm_recon:'Reconciliation report',fm_memst:'Member statements',tag:'An FPO’s own books, made readable.',sample:'Sample data, fictional FPO',own:'Your records, on this device',
+ r_fpo:'FPO',r_mem:'Members',r_lend:'Lender',
+ t_home:'Home',t_biz:'Business',t_cash:'Cash',t_loan:'Loan',t_rec:'Records',
+ who_fpo:'FPO manager',who_mem:'Member view',who_lend:'Shared with a lender',
+ p_home:'Summary',p_biz:'Crops and buyers',p_cash:'Cash in the bank',p_loan:'How the limit is worked out',p_rec:'Your records',p_mem:'Your FPO this year',p_lend:'Credit summary',
+ lim_lbl:'Safe limit for a crop-buying loan',lim_sub:'Repaid from sales within {m} months at {r}% a year',
+ v_none:'Don’t take a new loan now. After fixed costs and existing instalments, there is no profit left to absorb interest or a fall in prices.',
+ v_noneed:'No borrowing is needed for the next 90 days. If you do borrow, stay under {lim}.',
+ v_ok:'Borrow about {need} before {month}, when cash runs lowest. That is within the {lim} you can safely repay.',
+ v_over:'Cash will run {need} short around {month}, more than you can safely repay. Collect overdue payments or buy less first.',
+ k_profit:'Crop profit, 12 months',k_owed:'Owed by buyers',k_low:'Lowest cash, next 90 days',k_conf:'Books confirmed by bank',k_noconf:'Load a bank statement',
+ attn:'Needs attention',a_late:'{b} pays {d} days late on average.',a_thin:'{c} earned almost nothing: {m}% margin, {w}% wasted.',
+ a_bankonly:'{n} bank entries have no matching entry in the books.',a_booksonly:'{n} entries in the books never appear in the bank.',a_none:'Nothing urgent right now.',
+ h_crops:'Which crops earn money',f_top:'{c} earned the most: {p} profit, a {m}% margin.',f_stock:'Still in store: {l}.',margin:'{m}% margin',
+ note_profit:'Profit = sales minus the cost of produce sold or wasted, minus that crop’s own costs. Unsold stock is valued at purchase price.',
+ h_buyers:'Which buyers pay late',c_buyer:'Buyer',c_late:'Days late, average',c_owed:'Owed now',c_sales:'Sales, 12 months',early:'{d} early',
+ f_cash_short:'Balance now {b}. Without a loan, you would be {s} short by {d}.',f_cash_ok:'Balance now {b}. It is lowest around {d}, at {l}.',
+ buffer:'one month of fixed costs',now:'Now',
+ cash_method:'Projected from money buyers owe (expected when each buyer usually pays), the same weeks last year for buying and selling, fixed costs of {f} a month and instalments of {e} a month.',
+ h_month:'Monthly surplus, last 12 months',f_month:'You spent more than you collected in {n} of {t} months. You pay farmers months before buyers pay you, which is why working capital is needed.',
+ l1:'Profit from crops, last 12 months',l2:'Less fixed costs',l3:'Less loan instalments already paid',l4:'Profit left over',l5:'Cushion if profit falls {s}% in a bad season',l6:'Put {p}% of the cushion at risk',
+ l7:'Each ₹100 borrowed can cost {c}',l7s:'{i} interest for {m} months, plus {pl} lost if prices fall {pf}% (your margin is {mg}%).',l8:'Loan the cushion can carry',l9:'75% of the busiest three months’ buying',l10:'Safe limit, the lower of the two',
+ l11:'Rounded down to the nearest ₹10,000. The 75% cap keeps a 25% margin, as banks require on produce loans.',
+ assume:'Change the assumptions',a_rate:'Interest (% a year)',a_ten:'Loan length (months)',a_stress:'Bad-season cut to profit (%)',a_price:'Price fall to plan for (%)',a_share:'Share of cushion to risk (%)',a_open:'Bank balance at start (₹)',
+ h_recon:'Books against the bank',f_recon:'{p}% of the money in the books matches the bank statement.',bank_only:'In the bank, not in the books',books_only:'In the books, not in the bank',nothing:'Nothing here.',
+ no_bank:'Load the bank statement for the same period to check the books against it.',
+ h_load:'Load your files',load_books:'Bookkeeping export (CSV)',load_bank:'Bank statement (CSV, MT940, CAMT.053)',local:'Files are read on this device. Nothing is uploaded.',
+ remember:'Remember on this device',reset:'Back to sample data',
+ fmt_h:'Bookkeeping file format',fmt_p:'One row per entry. Columns: date, type, crop, party, qty_kg, amount, due_date, paid_date. Types: procurement, sale, wastage, expense, loan_repayment, loan_received, grant.',
+ fmt_bank:'Bank statements load as CSV straight from the bank, MT940 or CAMT.053. For CSV, Hisaab finds the date, narration and debit/credit (or amount) columns itself.',
+ e_empty:'The file has no entries.',e_header:'The header row needs a column called “{c}”.',e_rows:'Check rows {r}: each needs a valid date, a known type and the columns that type needs.',e_bankheader:'Hisaab could not find date and debit/credit columns in this statement.',e_read:'The file could not be read. Save it again as CSV and try once more.',
+ m_paid:'Paid to members for produce',m_profit:'FPO profit after all costs',m_waste:'Produce wasted',m_owed:'Money buyers still owe the FPO',m_note:'Shared so every member can see how their FPO is doing.',m_crops:'What each crop earned',
+ ls_sub:'Prepared from the FPO’s own records and shared by the FPO.',ls_sales:'Sales, 12 months',ls_profit:'Crop profit, 12 months',ls_fixed:'Fixed costs, 12 months',ls_emi:'Instalments paid, 12 months',ls_conf:'Books confirmed by bank',ls_top:'Largest buyer’s share of sales',ls_delay:'Average buyer delay, sales-weighted',ls_lim:'Safe limit (Hisaab method)',ls_need:'Working capital needed, next 90 days',
+ ls_days:'{d} days',ls_print:'Print or save as PDF',ls_disc:'This is information, not a credit decision. The lender makes its own assessment.',
+ foot:'Hisaab prototype. It reads only data on this device and gives information, not lending advice.'},
+hi:{fm_h:'समर्थित फ़ॉर्मैट',fm_up:'अपलोड',fm_down:'डाउनलोड',fm_now:'अभी चालू',fm_plan:'योजना में',fm_books:'हिसाब की फ़ाइल',fm_bank:'बैंक स्टेटमेंट',fm_lend:'ऋणदाता सारांश',fm_recon:'मिलान रिपोर्ट',fm_memst:'सदस्य विवरण',tag:'एफपीओ का अपना हिसाब, आसान भाषा में।',sample:'नमूना डेटा, काल्पनिक एफपीओ',own:'आपका रिकॉर्ड, इसी डिवाइस पर',
+ r_fpo:'एफपीओ',r_mem:'सदस्य',r_lend:'ऋणदाता',
+ t_home:'होम',t_biz:'व्यापार',t_cash:'नकदी',t_loan:'ऋण',t_rec:'रिकॉर्ड',
+ who_fpo:'एफपीओ प्रबंधक',who_mem:'सदस्यों के लिए',who_lend:'ऋणदाता के साथ साझा',
+ p_home:'सारांश',p_biz:'फसल और खरीदार',p_cash:'बैंक में नकदी',p_loan:'सीमा कैसे निकली',p_rec:'आपका रिकॉर्ड',p_mem:'इस साल आपका एफपीओ',p_lend:'ऋण सारांश',
+ lim_lbl:'फसल खरीद ऋण की सुरक्षित सीमा',lim_sub:'{m} महीनों में बिक्री से चुकाना, {r}% सालाना ब्याज',
+ v_none:'अभी नया ऋण न लें। तय खर्च और मौजूदा किस्तों के बाद ब्याज या दाम गिरने का बोझ उठाने लायक मुनाफ़ा नहीं बचता।',
+ v_noneed:'अगले 90 दिनों में ऋण की ज़रूरत नहीं है। लें तो {lim} से कम रखें।',
+ v_ok:'{month} से पहले लगभग {need} का ऋण लें, तब नकदी सबसे कम होगी। यह आपकी {lim} की सुरक्षित सीमा के अंदर है।',
+ v_over:'{month} के आसपास {need} की कमी होगी, जो सुरक्षित सीमा से ज़्यादा है। पहले बकाया वसूलें या खरीद घटाएँ।',
+ k_profit:'फसल मुनाफ़ा, 12 महीने',k_owed:'खरीदारों पर बकाया',k_low:'अगले 90 दिन, न्यूनतम नकदी',k_conf:'बैंक से मिलान हुआ हिसाब',k_noconf:'बैंक स्टेटमेंट लोड करें',
+ attn:'ध्यान दें',a_late:'{b} औसतन {d} दिन देर से भुगतान करता है।',a_thin:'{c} से लगभग कुछ नहीं बचा: {m}% मार्जिन, {w}% बर्बादी।',
+ a_bankonly:'बैंक की {n} प्रविष्टियों का हिसाब में कोई मेल नहीं है।',a_booksonly:'हिसाब की {n} प्रविष्टियाँ बैंक में दिखती ही नहीं।',a_none:'अभी कुछ ज़रूरी नहीं।',
+ h_crops:'किस फसल से कमाई',f_top:'{c} से सबसे ज़्यादा कमाई: {p} मुनाफ़ा, {m}% मार्जिन।',f_stock:'गोदाम में बाकी: {l}।',margin:'{m}% मार्जिन',
+ note_profit:'मुनाफ़ा = बिक्री, घटाएँ बिकी या बर्बाद उपज की लागत, घटाएँ उस फसल का अपना खर्च। बिना बिका माल खरीद मूल्य पर गिना गया है।',
+ h_buyers:'कौन खरीदार देर से देता है',c_buyer:'खरीदार',c_late:'औसत देरी (दिन)',c_owed:'अभी बकाया',c_sales:'बिक्री, 12 महीने',early:'{d} दिन पहले',
+ f_cash_short:'अभी शेष {b}। ऋण के बिना {d} तक {s} की कमी होगी।',f_cash_ok:'अभी शेष {b}। {d} के आसपास सबसे कम, {l}।',
+ buffer:'एक महीने का तय खर्च',now:'अभी',
+ cash_method:'अनुमान का आधार: खरीदारों का बकाया (हर खरीदार जब आम तौर पर देता है), पिछले साल इन्हीं हफ़्तों की खरीद-बिक्री, {f} मासिक तय खर्च और {e} मासिक किस्त।',
+ h_month:'मासिक बचत, पिछले 12 महीने',f_month:'{t} में से {n} महीनों में खर्च, वसूली से ज़्यादा रहा। किसानों को भुगतान खरीदारों से पैसा आने के महीनों पहले होता है, इसलिए कार्यशील पूंजी चाहिए।',
+ l1:'फसलों से मुनाफ़ा, पिछले 12 महीने',l2:'घटाएँ: तय खर्च',l3:'घटाएँ: चुकाई गई किस्तें',l4:'बचा मुनाफ़ा',l5:'खराब मौसम में {s}% गिरावट के बाद बचाव राशि',l6:'बचाव राशि का {p}% जोखिम में',
+ l7:'हर ₹100 के ऋण पर संभावित खर्च {c}',l7s:'{m} महीने का ब्याज {i}, और दाम {pf}% गिरें तो {pl} का नुकसान (आपका मार्जिन {mg}%)।',l8:'बचाव राशि जितना ऋण उठा सके',l9:'सबसे व्यस्त तीन महीनों की खरीद का 75%',l10:'सुरक्षित सीमा, दोनों में जो कम हो',
+ l11:'₹10,000 तक नीचे की ओर पूर्णांकित। 75% की सीमा से 25% मार्जिन बचता है, जैसा बैंक उपज ऋण पर माँगते हैं।',
+ assume:'मान्यताएँ बदलें',a_rate:'ब्याज (% सालाना)',a_ten:'ऋण अवधि (महीने)',a_stress:'खराब मौसम में मुनाफ़े में कमी (%)',a_price:'दाम में संभावित गिरावट (%)',a_share:'बचाव राशि का जोखिम हिस्सा (%)',a_open:'शुरुआत में बैंक शेष (₹)',
+ h_recon:'हिसाब बनाम बैंक',f_recon:'हिसाब की {p}% रकम बैंक स्टेटमेंट से मेल खाती है।',bank_only:'बैंक में है, हिसाब में नहीं',books_only:'हिसाब में है, बैंक में नहीं',nothing:'कुछ नहीं।',
+ no_bank:'हिसाब जाँचने के लिए उसी अवधि का बैंक स्टेटमेंट लोड करें।',
+ h_load:'अपनी फ़ाइलें लोड करें',load_books:'हिसाब की फ़ाइल (CSV)',load_bank:'बैंक स्टेटमेंट (CSV, MT940, CAMT.053)',local:'फ़ाइलें इसी डिवाइस पर पढ़ी जाती हैं। कुछ भी अपलोड नहीं होता।',
+ remember:'इस डिवाइस पर याद रखें',reset:'नमूना डेटा पर लौटें',
+ fmt_h:'हिसाब फ़ाइल का प्रारूप',fmt_p:'हर प्रविष्टि की एक पंक्ति। कॉलम: date, type, crop, party, qty_kg, amount, due_date, paid_date। प्रकार: procurement, sale, wastage, expense, loan_repayment, loan_received, grant।',
+ fmt_bank:'बैंक स्टेटमेंट CSV (बैंक से जैसा मिले), MT940 या CAMT.053 में लोड करें। CSV में हिसाब तारीख, विवरण और डेबिट/क्रेडिट (या राशि) कॉलम खुद ढूँढ लेता है।',
+ e_empty:'फ़ाइल में कोई प्रविष्टि नहीं है।',e_header:'पहली पंक्ति में “{c}” नाम का कॉलम चाहिए।',e_rows:'पंक्तियाँ {r} जाँचें: हर पंक्ति में सही तारीख, सही प्रकार और ज़रूरी कॉलम चाहिए।',e_bankheader:'इस स्टेटमेंट में तारीख और डेबिट/क्रेडिट कॉलम नहीं मिले।',e_read:'फ़ाइल पढ़ी नहीं जा सकी। इसे फिर से CSV में सहेजकर कोशिश करें।',
+ m_paid:'उपज के लिए सदस्यों को भुगतान',m_profit:'सभी खर्चों के बाद एफपीओ का मुनाफ़ा',m_waste:'बर्बाद उपज',m_owed:'खरीदारों पर एफपीओ का बकाया',m_note:'ताकि हर सदस्य देख सके कि उसका एफपीओ कैसा चल रहा है।',m_crops:'हर फसल की कमाई',
+ ls_sub:'एफपीओ के अपने रिकॉर्ड से तैयार, एफपीओ द्वारा साझा।',ls_sales:'बिक्री, 12 महीने',ls_profit:'फसल मुनाफ़ा, 12 महीने',ls_fixed:'तय खर्च, 12 महीने',ls_emi:'चुकाई गई किस्तें, 12 महीने',ls_conf:'बैंक से मिलान हुआ हिसाब',ls_top:'सबसे बड़े खरीदार का हिस्सा',ls_delay:'खरीदारों की औसत देरी (बिक्री-भारित)',ls_lim:'सुरक्षित सीमा (हिसाब पद्धति)',ls_need:'अगले 90 दिनों की कार्यशील पूंजी ज़रूरत',
+ ls_days:'{d} दिन',ls_print:'प्रिंट करें या PDF सहेजें',ls_disc:'यह जानकारी है, ऋण का निर्णय नहीं। ऋणदाता अपना आकलन खुद करेगा।',
+ foot:'हिसाब प्रोटोटाइप। यह केवल इसी डिवाइस का डेटा पढ़ता है और जानकारी देता है, ऋण की सलाह नहीं।'},
+bn:{fm_h:'যে ফরম্যাট চলে',fm_up:'আপলোড',fm_down:'ডাউনলোড',fm_now:'এখন চালু',fm_plan:'পরিকল্পিত',fm_books:'হিসাবের ফাইল',fm_bank:'ব্যাংক স্টেটমেন্ট',fm_lend:'ঋণদাতার সারসংক্ষেপ',fm_recon:'মেলানোর রিপোর্ট',fm_memst:'সদস্যদের বিবরণী',tag:'এফপিও-র নিজের হিসাব, সহজ ভাষায়।',sample:'নমুনা ডেটা, কাল্পনিক এফপিও',own:'আপনার রেকর্ড, এই ডিভাইসে',
+ r_fpo:'এফপিও',r_mem:'সদস্য',r_lend:'ঋণদাতা',
+ t_home:'হোম',t_biz:'ব্যবসা',t_cash:'নগদ',t_loan:'ঋণ',t_rec:'রেকর্ড',
+ who_fpo:'এফপিও পরিচালক',who_mem:'সদস্যদের জন্য',who_lend:'ঋণদাতার সঙ্গে শেয়ার করা',
+ p_home:'সারসংক্ষেপ',p_biz:'ফসল ও ক্রেতা',p_cash:'ব্যাংকে নগদ',p_loan:'সীমা কীভাবে হিসাব হলো',p_rec:'আপনার রেকর্ড',p_mem:'এই বছর আপনার এফপিও',p_lend:'ঋণ সারসংক্ষেপ',
+ lim_lbl:'ফসল কেনার ঋণের নিরাপদ সীমা',lim_sub:'{m} মাসের মধ্যে বিক্রি থেকে শোধ, বছরে {r}% সুদ',
+ v_none:'এখন নতুন ঋণ নেবেন না। নির্দিষ্ট খরচ আর চলতি কিস্তির পর সুদ বা দাম পড়ার ধাক্কা সামলানোর মতো লাভ থাকে না।',
+ v_noneed:'আগামী 90 দিনে ঋণের দরকার নেই। নিলে {lim}-এর মধ্যে রাখুন।',
+ v_ok:'{month}-এর আগে প্রায় {need} ঋণ নিন, তখন নগদ সবচেয়ে কম থাকবে। এটা আপনার {lim}-এর নিরাপদ সীমার মধ্যে।',
+ v_over:'{month}-এর কাছাকাছি {need} ঘাটতি হবে, যা নিরাপদ সীমার বেশি। আগে বকেয়া আদায় করুন বা কেনা কমান।',
+ k_profit:'ফসলের লাভ, 12 মাস',k_owed:'ক্রেতাদের কাছে বকেয়া',k_low:'আগামী 90 দিনে সর্বনিম্ন নগদ',k_conf:'ব্যাংকের সঙ্গে মিলেছে',k_noconf:'ব্যাংক স্টেটমেন্ট লোড করুন',
+ attn:'নজর দিন',a_late:'{b} গড়ে {d} দিন দেরিতে টাকা দেয়।',a_thin:'{c}-এ প্রায় কিছুই থাকেনি: {m}% মার্জিন, {w}% নষ্ট।',
+ a_bankonly:'ব্যাংকের {n}টি এন্ট্রির হিসাবে কোনো মিল নেই।',a_booksonly:'হিসাবের {n}টি এন্ট্রি ব্যাংকে দেখা যায় না।',a_none:'এখন জরুরি কিছু নেই।',
+ h_crops:'কোন ফসলে লাভ',f_top:'{c}-এ সবচেয়ে বেশি লাভ: {p}, {m}% মার্জিন।',f_stock:'গুদামে এখনও আছে: {l}।',margin:'{m}% মার্জিন',
+ note_profit:'লাভ = বিক্রি, বাদ বিক্রি বা নষ্ট হওয়া ফসলের দাম, বাদ সেই ফসলের নিজস্ব খরচ। না-বিক্রি মাল কেনা দামে ধরা হয়েছে।',
+ h_buyers:'কোন ক্রেতা দেরিতে দেয়',c_buyer:'ক্রেতা',c_late:'গড় দেরি (দিন)',c_owed:'এখন বকেয়া',c_sales:'বিক্রি, 12 মাস',early:'{d} দিন আগে',
+ f_cash_short:'এখন ব্যালান্স {b}। ঋণ ছাড়া {d}-এর মধ্যে {s} ঘাটতি হবে।',f_cash_ok:'এখন ব্যালান্স {b}। {d}-এর কাছাকাছি সর্বনিম্ন, {l}।',
+ buffer:'এক মাসের নির্দিষ্ট খরচ',now:'এখন',
+ cash_method:'হিসাবের ভিত্তি: ক্রেতাদের বকেয়া (প্রত্যেক ক্রেতা সাধারণত যখন দেয়), গত বছরের একই সপ্তাহের কেনাবেচা, মাসে {f} নির্দিষ্ট খরচ আর মাসে {e} কিস্তি।',
+ h_month:'মাসিক উদ্বৃত্ত, গত 12 মাস',f_month:'{t} মাসের মধ্যে {n} মাসে খরচ আদায়ের চেয়ে বেশি। কৃষকদের টাকা দিতে হয় ক্রেতাদের টাকা আসার কয়েক মাস আগে, তাই কার্যকরী মূলধন দরকার।',
+ l1:'ফসল থেকে লাভ, গত 12 মাস',l2:'বাদ: নির্দিষ্ট খরচ',l3:'বাদ: দেওয়া কিস্তি',l4:'বাকি লাভ',l5:'খারাপ মরসুমে {s}% কমলে সুরক্ষা',l6:'সুরক্ষার {p}% ঝুঁকিতে',
+ l7:'প্রতি ₹100 ঋণে সম্ভাব্য খরচ {c}',l7s:'{m} মাসের সুদ {i}, আর দাম {pf}% পড়লে {pl} ক্ষতি (আপনার মার্জিন {mg}%)।',l8:'সুরক্ষা যতটা ঋণ বইতে পারে',l9:'সবচেয়ে ব্যস্ত তিন মাসের কেনার 75%',l10:'নিরাপদ সীমা, দুটির মধ্যে যেটি কম',
+ l11:'₹10,000-এ নিচের দিকে পূর্ণসংখ্যা। 75% সীমায় 25% মার্জিন থাকে, যেমন ব্যাংক ফসল-ঋণে চায়।',
+ assume:'অনুমান বদলান',a_rate:'সুদ (% বছরে)',a_ten:'ঋণের মেয়াদ (মাস)',a_stress:'খারাপ মরসুমে লাভ কমা (%)',a_price:'দাম পড়ার সম্ভাবনা (%)',a_share:'সুরক্ষার ঝুঁকি-অংশ (%)',a_open:'শুরুতে ব্যাংক ব্যালান্স (₹)',
+ h_recon:'হিসাব বনাম ব্যাংক',f_recon:'হিসাবের {p}% টাকা ব্যাংক স্টেটমেন্টের সঙ্গে মেলে।',bank_only:'ব্যাংকে আছে, হিসাবে নেই',books_only:'হিসাবে আছে, ব্যাংকে নেই',nothing:'কিছু নেই।',
+ no_bank:'হিসাব মেলাতে একই সময়ের ব্যাংক স্টেটমেন্ট লোড করুন।',
+ h_load:'আপনার ফাইল লোড করুন',load_books:'হিসাবের ফাইল (CSV)',load_bank:'ব্যাংক স্টেটমেন্ট (CSV, MT940, CAMT.053)',local:'ফাইল এই ডিভাইসেই পড়া হয়। কিছুই আপলোড হয় না।',
+ remember:'এই ডিভাইসে মনে রাখুন',reset:'নমুনা ডেটায় ফিরুন',
+ fmt_h:'হিসাব ফাইলের ফরম্যাট',fmt_p:'প্রতি এন্ট্রির জন্য এক সারি। কলাম: date, type, crop, party, qty_kg, amount, due_date, paid_date। ধরন: procurement, sale, wastage, expense, loan_repayment, loan_received, grant।',
+ fmt_bank:'ব্যাংক স্টেটমেন্ট CSV (ব্যাংক যেমন দেয়), MT940 বা CAMT.053-এ লোড করুন। CSV-তে হিসাব নিজেই তারিখ, বিবরণ আর ডেবিট/ক্রেডিট (বা অঙ্ক) কলাম খুঁজে নেয়।',
+ e_empty:'ফাইলে কোনো এন্ট্রি নেই।',e_header:'প্রথম সারিতে “{c}” নামের কলাম দরকার।',e_rows:'সারি {r} দেখুন: প্রতিটিতে সঠিক তারিখ, জানা ধরন আর দরকারি কলাম চাই।',e_bankheader:'এই স্টেটমেন্টে তারিখ আর ডেবিট/ক্রেডিট কলাম পাওয়া যায়নি।',e_read:'ফাইলটি পড়া যায়নি। আবার CSV হিসেবে সেভ করে চেষ্টা করুন।',
+ m_paid:'ফসলের জন্য সদস্যদের দেওয়া',m_profit:'সব খরচের পর এফপিও-র লাভ',m_waste:'নষ্ট ফসল',m_owed:'ক্রেতাদের কাছে এফপিও-র পাওনা',m_note:'যাতে প্রত্যেক সদস্য দেখতে পান তাঁর এফপিও কেমন চলছে।',m_crops:'প্রতিটি ফসলের আয়',
+ ls_sub:'এফপিও-র নিজের রেকর্ড থেকে তৈরি, এফপিও-র শেয়ার করা।',ls_sales:'বিক্রি, 12 মাস',ls_profit:'ফসলের লাভ, 12 মাস',ls_fixed:'নির্দিষ্ট খরচ, 12 মাস',ls_emi:'দেওয়া কিস্তি, 12 মাস',ls_conf:'ব্যাংকের সঙ্গে মিলেছে',ls_top:'সবচেয়ে বড় ক্রেতার অংশ',ls_delay:'ক্রেতাদের গড় দেরি (বিক্রি-ভারিত)',ls_lim:'নিরাপদ সীমা (হিসাব পদ্ধতি)',ls_need:'আগামী 90 দিনের কার্যকরী মূলধন',
+ ls_days:'{d} দিন',ls_print:'প্রিন্ট বা PDF সেভ করুন',ls_disc:'এটা তথ্য, ঋণের সিদ্ধান্ত নয়। ঋণদাতা নিজের মূল্যায়ন করবেন।',
+ foot:'হিসাব প্রোটোটাইপ। এটি শুধু এই ডিভাইসের ডেটা পড়ে আর তথ্য দেয়, ঋণের পরামর্শ নয়।'}
+};
+const CROPS={turmeric:{en:'Turmeric',hi:'हल्दी',bn:'হলুদ'},ragi:{en:'Ragi',hi:'मडुआ (रागी)',bn:'মারুয়া (রাগি)'},tomato:{en:'Tomato',hi:'टमाटर',bn:'টমেটো'},
+  paddy:{en:'Paddy',hi:'धान',bn:'ধান'},wheat:{en:'Wheat',hi:'गेहूँ',bn:'গম'},potato:{en:'Potato',hi:'आलू',bn:'আলু'},onion:{en:'Onion',hi:'प्याज़',bn:'পেঁয়াজ'},maize:{en:'Maize',hi:'मक्का',bn:'ভুট্টা'},mustard:{en:'Mustard',hi:'सरसों',bn:'সরষে'}};
+const LOC={en:'en-IN',hi:'hi-IN',bn:'bn-IN'};
+
+/* ================= state ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={lang:'en',role:'fpo',tab:'home',remember:false,sample:true,name:'Sample FPO',rows:null,bank:null,
+  opts:{rate:.11,tenure:4,stress:.3,priceFall:.15,share:.5,open:350000},err:''};
+try{ const l=localStorage.getItem('hisaab-lang'); if(l&&T[l]) S.lang=l; }catch(e){}
+try{ const s=JSON.parse(localStorage.getItem('hisaab-data')||'null'); if(s&&Array.isArray(s.rows)&&s.rows.length){ Object.assign(S,{rows:s.rows,bank:s.bank||null,name:s.name||'FPO',sample:false,remember:true}); if(s.open!=null) S.opts.open=s.open; } }catch(e){}
+if(!S.rows){ S.rows=sampleRows(); S.bank=sampleBank(S.rows); }
+
+function t(k,p){ let s=(T[S.lang][k]!==undefined?T[S.lang][k]:T.en[k])||k; if(p) for(const [a,b] of Object.entries(p)) s=s.split('{'+a+'}').join(b); return s; }
+function enLine(k){ return S.lang==='en'?'':`<div class="en">${esc(T.en[k])}</div>`; }
+const inr=v=>(v<0?'−':'')+'₹'+Math.round(Math.abs(v)).toLocaleString('en-IN');
+const lakhWord={en:'lakh',hi:'लाख',bn:'লাখ'};
+const lakh=v=>{ const a=Math.abs(v); const s=a>=100000?'₹'+(a/100000).toLocaleString('en-IN',{maximumFractionDigits:1})+' '+lakhWord[S.lang]:'₹'+Math.round(a).toLocaleString('en-IN'); return (v<0?'−':'')+s; };
+const cropName=c=>CROPS[c]?CROPS[c][S.lang]:(c?c.charAt(0).toUpperCase()+c.slice(1):'—');
+const fDate=d=>new Date(d).toLocaleDateString(LOC[S.lang],{day:'numeric',month:'short',year:'numeric',timeZone:'UTC',numberingSystem:'latn'});
+const fMonthLong=d=>new Date(d).toLocaleDateString(LOC[S.lang],{month:'long',timeZone:'UTC'});
+const fMonthKey=k=>{ const [y,m]=k.split('-').map(Number); return new Date(Date.UTC(y,m-1,1)).toLocaleDateString(LOC[S.lang],{month:'short',timeZone:'UTC'}); };
+const pct=v=>Math.round(v*100);
+
+function persist(){
+  try{
+    if(S.remember&&!S.sample) localStorage.setItem('hisaab-data',JSON.stringify({rows:S.rows,bank:S.bank,name:S.name,open:S.opts.open}));
+    else localStorage.removeItem('hisaab-data');
+  }catch(e){}
+}
+
+/* ================= icons ================= */
+const IC={
+ home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ biz:'<svg viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-8M2 20h20"/></svg>',
+ cash:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg>',
+ loan:'<svg viewBox="0 0 24 24"><path d="M3 9 12 4l9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>',
+ rec:'<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>'
+};
+const TABS=[['home','t_home'],['biz','t_biz'],['cash','t_cash'],['loan','t_loan'],['rec','t_rec']];
+
+/* ================= render ================= */
+function render(){
+  document.documentElement.lang=S.lang;
+  const A=analyse(S.rows,S.opts,S.bank);
+  $('tag').textContent=t('tag');
+  $('badge').textContent=S.sample?t('sample'):t('own');
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('roles').innerHTML=[['fpo','r_fpo'],['mem','r_mem'],['lend','r_lend']].map(([r,k])=>
+    `<button data-role="${r}" aria-pressed="${S.role===r}">${esc(t(k))}${S.lang!=='en'?`<small>${esc(T.en[k])}</small>`:''}</button>`).join('');
+  const showTabs=S.role==='fpo';
+  $('tabs').hidden=!showTabs;
+  $('tabsIn').innerHTML=TABS.map(([id,k])=>`<button data-tab="${id}" ${S.tab===id?'aria-current="page"':''}>${IC[id]}<span>${esc(t(k))}</span></button>`).join('');
+  let pk, whoK;
+  if(S.role==='fpo'){ pk={home:'p_home',biz:'p_biz',cash:'p_cash',loan:'p_loan',rec:'p_rec'}[S.tab]; whoK='who_fpo'; }
+  else if(S.role==='mem'){ pk='p_mem'; whoK='who_mem'; } else { pk='p_lend'; whoK='who_lend'; }
+  $('pagehead').innerHTML=`<div class="who">${esc(S.name)} · ${esc(t(whoK))}</div><h2 class="ptitle">${esc(t(pk))}</h2>${enLine(pk)}`;
+  let html='';
+  if(S.role==='mem') html=viewMembers(A); else if(S.role==='lend') html=viewLender(A);
+  else html={home:viewHome,biz:viewBiz,cash:viewCash,loan:viewLoan,rec:viewRec}[S.tab](A);
+  $('content').innerHTML=html+`<footer>${esc(t('foot'))}</footer>`;
+  wire();
+}
+
+function verdict(A){
+  const m=fMonthLong(A.low.t);
+  if(A.limit<=0) return t('v_none');
+  if(A.need===0) return t('v_noneed',{lim:inr(A.limit)});
+  if(A.need<=A.limit) return t('v_ok',{need:inr(A.need),month:m,lim:inr(A.limit)});
+  return t('v_over',{need:inr(A.need),month:m});
+}
+function heroCard(A){
+  return `<div class="card hero"><div class="lbl">${esc(t('lim_lbl'))}</div>${S.lang!=='en'?`<div class="en">${esc(T.en.lim_lbl)}</div>`:''}
+    <div class="fig">${inr(A.limit)}</div>
+    <div class="sub">${esc(t('lim_sub',{m:S.opts.tenure,r:(S.opts.rate*100).toLocaleString('en-IN')}))}</div>
+    <p class="verdict">${esc(verdict(A))}</p></div>`;
+}
+function alerts(A){
+  const out=[];
+  const late=A.buyers.filter(b=>b.avgLate>=15);
+  for(const b of late.slice(0,2)) out.push(['bad',t('a_late',{b:esc(b.name),d:Math.round(b.avgLate)})]);
+  for(const c of A.cropList) if(c.margin<0.03&&c.sales>0) out.push(['warn',t('a_thin',{c:cropName(c.name),m:pct(c.margin),w:pct(c.wastePct)})]);
+  if(A.recon){ if(A.recon.bankOnly.length) out.push(['bad',t('a_bankonly',{n:A.recon.bankOnly.length})]); if(A.recon.booksOnly.length) out.push(['bad',t('a_booksonly',{n:A.recon.booksOnly.length})]); }
+  return out;
+}
+function viewHome(A){
+  const al=alerts(A);
+  const conf=A.recon?`<div class="v ${A.recon.pct>=.99?'pos':'neg'}">${pct(A.recon.pct)}%</div>`:`<div class="v">—</div>`;
+  return heroCard(A)+`
+  <div class="kpis">
+    <div class="kpi"><div class="v">${lakh(A.cropProfit)}</div><div class="k">${esc(t('k_profit'))}</div></div>
+    <div class="kpi"><div class="v">${lakh(A.owed)}</div><div class="k">${esc(t('k_owed'))}</div></div>
+    <div class="kpi"><div class="v ${A.low.b<0?'neg':''}">${lakh(A.low.b)}</div><div class="k">${esc(t('k_low'))}</div></div>
+    <div class="kpi">${conf}<div class="k">${esc(A.recon?t('k_conf'):t('k_noconf'))}</div></div>
+  </div>
+  <div class="card"><h3>${esc(t('attn'))}</h3>${enLine('attn')}
+    ${al.length?`<ul class="alerts">${al.map(([k,s])=>`<li><span class="dot ${k}"></span><span>${s}</span></li>`).join('')}</ul>`:`<p class="muted">${esc(t('a_none'))}</p>`}
+  </div>`;
+}
+function viewBiz(A){
+  const top=A.cropList[0];
+  let f=top?t('f_top',{c:cropName(top.name),p:lakh(top.profit),m:pct(top.margin)}):'';
+  const st=A.cropList.filter(c=>c.stockKg>0);
+  if(st.length) f+=' '+t('f_stock',{l:st.map(c=>`${c.stockKg.toLocaleString('en-IN')} kg ${cropName(c.name)} (${lakh(c.stockVal)})`).join(', ')});
+  return `<div class="card"><h3>${esc(t('h_crops'))}</h3>${enLine('h_crops')}<p class="finding">${esc(f)}</p>${cropSVG(A.cropList)}<p class="small muted">${esc(t('note_profit'))}</p></div>
+  <div class="card"><h3>${esc(t('h_buyers'))}</h3>${enLine('h_buyers')}
+    <div class="tablewrap"><table class="data"><thead><tr><th>${esc(t('c_buyer'))}</th><th class="n">${esc(t('c_late'))}</th><th class="n">${esc(t('c_owed'))}</th><th class="n">${esc(t('c_sales'))}</th></tr></thead><tbody>
+    ${A.buyers.map(b=>`<tr class="${b.avgLate>=15?'late':''}"><td>${esc(b.name)}</td><td class="n">${b.avgLate<0?esc(t('early',{d:Math.round(-b.avgLate)})):Math.round(b.avgLate)}</td><td class="n">${b.unpaid?lakh(b.unpaid):'–'}</td><td class="n">${lakh(b.sales)}</td></tr>`).join('')}
+    </tbody></table></div></div>`;
+}
+function viewCash(A){
+  const f=A.low.b<0?t('f_cash_short',{b:lakh(A.balanceNow),s:lakh(-A.low.b),d:fDate(A.low.t)}):t('f_cash_ok',{b:lakh(A.balanceNow),d:fDate(A.low.t),l:lakh(A.low.b)});
+  const neg=A.usable.filter(k=>A.surplus[k]<0).length;
+  return `<div class="card"><h3>${esc(t('p_cash'))}</h3><p class="finding">${esc(f)}</p>${cashSVG(A)}<p class="small muted">${esc(t('cash_method',{f:inr(A.fixedMonthly),e:inr(A.existingEMI)}))}</p></div>
+  <div class="card"><h3>${esc(t('h_month'))}</h3>${enLine('h_month')}<p class="finding">${esc(t('f_month',{n:neg,t:A.usable.length}))}</p>${monthSVG(A)}</div>`;
+}
+function viewLoan(A){
+  const o=S.opts, p100=v=>'₹'+(v*100).toLocaleString('en-IN',{maximumFractionDigits:1});
+  return heroCard(A)+`<div class="card"><h3>${esc(t('p_loan'))}</h3>${enLine('p_loan')}
+   <table class="ledger">
+    <tr><td>${esc(t('l1'))}</td><td>${inr(A.cropProfit)}</td></tr>
+    <tr><td>${esc(t('l2'))}</td><td class="neg">−${inr(A.fixedYear)}</td></tr>
+    <tr><td>${esc(t('l3'))}</td><td class="neg">−${inr(A.emiYear)}</td></tr>
+    <tr><td>${esc(t('l4'))}</td><td>${inr(A.leftover)}</td></tr>
+    <tr><td>${esc(t('l5',{s:pct(o.stress)}))}</td><td>${inr(A.cushion)}</td></tr>
+    <tr><td>${esc(t('l6',{p:pct(o.share)}))}</td><td>${inr(A.atRisk)}</td></tr>
+    <tr><td>${esc(t('l7',{c:p100(A.costPerRupee)}))}</td><td></td></tr>
+    <tr class="sub"><td colspan="2">${esc(t('l7s',{i:p100(A.interest),m:o.tenure,pl:p100(A.priceLoss),pf:pct(o.priceFall),mg:(A.margin*100).toFixed(1)}))}</td></tr>
+    <tr><td>${esc(t('l8'))}</td><td>${inr(A.carry)}</td></tr>
+    <tr><td>${esc(t('l9'))}</td><td>${inr(A.marginCap)}</td></tr>
+    <tr class="total"><td>${esc(t('l10'))}</td><td>${inr(A.limit)}</td></tr>
+    <tr class="sub"><td colspan="2">${esc(t('l11'))}</td></tr>
+   </table>
+   <details class="noprint" style="margin-top:14px"><summary>${esc(t('assume'))}</summary>
+    <div class="assume">
+     ${[['aRate','a_rate',o.rate*100,0.5],['aTen','a_ten',o.tenure,1],['aStress','a_stress',o.stress*100,5],['aPrice','a_price',o.priceFall*100,5],['aShare','a_share',o.share*100,5],['aOpen','a_open',o.open,1000]]
+       .map(([id,k,v,st])=>`<div><label for="${id}">${esc(t(k))}</label><input id="${id}" type="number" step="${st}" min="0" value="${+v.toFixed(2)}"></div>`).join('')}
+    </div></details></div>`;
+}
+function viewRec(A){
+  let recon;
+  if(A.recon){
+    const R=A.recon;
+    const li=arr=>arr.length?`<ul class="list">${arr.slice(0,8).map(x=>`<li><span>${fDate(x.t!==undefined?x.t:x.date)} · ${esc(x.label||x.desc||'')}</span><span>${inr(x.v!==undefined?x.v:x.amt)}</span></li>`).join('')}</ul>`:`<p class="muted small">${esc(t('nothing'))}</p>`;
+    recon=`<div class="card"><h3>${esc(t('h_recon'))}</h3>${enLine('h_recon')}
+      <p class="finding">${esc(t('f_recon',{p:pct(R.pct)}))}</p><div class="meter ${R.pct<.99?'part':''}" aria-hidden="true"><i style="width:${pct(R.pct)}%"></i></div>
+      <p style="margin-top:14px"><span class="chip bad">${esc(t('bank_only'))}</span></p>${li(R.bankOnly)}
+      <p style="margin-top:14px"><span class="chip warn">${esc(t('books_only'))}</span></p>${li(R.booksOnly)}</div>`;
+  } else recon=`<div class="card"><h3>${esc(t('h_recon'))}</h3>${enLine('h_recon')}<p>${esc(t('no_bank'))}</p></div>`;
+  return recon+`<div class="card noprint"><h3>${esc(t('h_load'))}</h3>${enLine('h_load')}
+    <div class="up">
+      <label class="filebtn">${IC.rec.replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"')}<span>${esc(t('load_books'))}</span><input id="fBooks" type="file" accept=".csv,text/csv"></label>
+      <label class="filebtn">${IC.cash.replace('<svg','<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"')}<span>${esc(t('load_bank'))}</span><input id="fBank" type="file" accept=".csv,.txt,.sta,.940,.mt940,.xml,text/csv,text/plain,application/xml"></label>
+    </div>
+    <p class="small muted" style="margin-top:8px">${esc(t('local'))}</p>
+    <p class="err" role="alert">${esc(S.err)}</p>
+    <label class="check"><input type="checkbox" id="remember" ${S.remember?'checked':''} ${S.sample?'disabled':''}><span>${esc(t('remember'))}</span></label>
+    ${S.sample?'':`<p style="margin-top:12px"><button class="btn" id="reset">${esc(t('reset'))}</button></p>`}
+  </div>
+  <div class="card noprint"><h3>${esc(t('fmt_h'))}</h3><p class="small">${esc(t('fmt_p'))}</p>
+<pre>date,type,crop,party,qty_kg,amount,due_date,paid_date
+2026-03-04,procurement,turmeric,Members,4500,427500,,
+2026-03-20,sale,turmeric,Spice trader A,4400,519200,2026-04-19,2026-05-30
+2026-03-25,wastage,turmeric,,100,,,
+2026-03-31,expense,turmeric,Cold store,,14000,,
+2026-04-05,loan_repayment,,Co-op bank,,15000,,</pre>
+    <p class="small muted">${esc(t('fmt_bank'))}</p></div>
+  <div class="card"><h3>${esc(t('fm_h'))}</h3>${enLine('fm_h')}${fmtTable()}</div>`;
+}
+function fmtTable(){
+  const ok=`<span class="chip good">${esc(t('fm_now'))}</span>`, pl=`<span class="chip warn">${esc(t('fm_plan'))}</span>`;
+  const grp=(k,items)=>`<tr><th colspan="2" style="padding-top:12px">${esc(t(k))}</th></tr>`+items.map(([what,fmt,st])=>`<tr><td>${esc(t(what))}<div class="en" style="font-size:.86rem">${esc(fmt)}</div></td><td class="n">${st?ok:pl}</td></tr>`).join('');
+  return `<div class="tablewrap"><table class="data" style="min-width:0">${grp('fm_up',[
+    ['fm_books','CSV (Hisaab template)',1],['fm_bank','CSV, as exported by the bank',1],['fm_bank','MT940 (SWIFT)',1],['fm_bank','CAMT.053 (ISO 20022 XML)',1],
+    ['fm_books','Excel (.xlsx, .xls)',0],['fm_books','Tally export (XML)',0],['fm_bank','PDF statements',0]])}
+  ${grp('fm_down',[['fm_lend','PDF (print or save)',1],['fm_recon','CSV',0],['fm_memst','PDF',0]])}</table></div>`;
+}
+function viewMembers(A){
+  return `<div class="kpis">
+    <div class="kpi"><div class="v">${lakh(A.paidMembers)}</div><div class="k">${esc(t('m_paid'))}</div></div>
+    <div class="kpi"><div class="v ${A.leftover<0?'neg':'pos'}">${lakh(A.leftover)}</div><div class="k">${esc(t('m_profit'))}</div></div>
+    <div class="kpi"><div class="v">${(A.totalWaste*100).toFixed(1)}%</div><div class="k">${esc(t('m_waste'))}</div></div>
+    <div class="kpi"><div class="v">${lakh(A.owed)}</div><div class="k">${esc(t('m_owed'))}</div></div>
+  </div>
+  <div class="card"><h3>${esc(t('m_crops'))}</h3>${enLine('m_crops')}${cropSVG(A.cropList)}</div>
+  <p class="muted">${esc(t('m_note'))}</p>`;
+}
+function viewLender(A){
+  const rows=[
+    ['ls_sales',lakh(A.cropSales)],['ls_profit',lakh(A.cropProfit)],['ls_fixed',lakh(A.fixedYear)],['ls_emi',lakh(A.emiYear)],
+    ['ls_conf',A.recon?pct(A.recon.pct)+'%':'—'],['ls_top',pct(A.topBuyerShare)+'%'],['ls_delay',t('ls_days',{d:Math.round(A.wDelay)})],
+    ['ls_need',lakh(A.need)]];
+  return `<div class="card"><p class="muted" style="margin:0">${esc(t('ls_sub'))}</p>
+    <p class="small muted" style="margin-top:4px">${fDate(A.start)} – ${fDate(A.asOf)}</p>
+    <table class="ledger">${rows.map(([k,v])=>`<tr><td>${esc(t(k))}${S.lang!=='en'?`<div class="en">${esc(T.en[k])}</div>`:''}</td><td>${v}</td></tr>`).join('')}
+      <tr class="total"><td>${esc(t('ls_lim'))}${S.lang!=='en'?`<div class="en">${esc(T.en.ls_lim)}</div>`:''}</td><td>${inr(A.limit)}</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:12px">${esc(t('ls_disc'))}</p>
+    <p class="noprint" style="margin-top:12px"><button class="btn solid" id="print">${esc(t('ls_print'))}</button></p></div>`;
+}
+
+/* ================= charts ================= */
+function cropSVG(list){
+  if(!list.length) return '';
+  const W=640,row=62,H=list.length*row+14,mid=210,span=W-mid-140,max=Math.max(...list.map(c=>Math.abs(c.profit)),1);
+  const anyNeg=list.some(c=>c.profit<0), zero=anyNeg?mid+span*0.35:mid, scale=(anyNeg?span*0.65:span)/max;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('h_crops'))}">${list.map((c,i)=>{
+    const y=i*row+8,w=Math.abs(c.profit)*scale,x=c.profit<0?zero-w:zero;
+    return `<text x="0" y="${y+24}" class="lbl" font-weight="600">${esc(cropName(c.name))}</text>
+      <text x="0" y="${y+50}" class="sm" style="fill:var(--soft)">${esc(t('margin',{m:pct(c.margin)}))}</text>
+      <rect x="${x}" y="${y+8}" width="${Math.max(2,w)}" height="24" rx="6" style="fill:${c.profit<0?'var(--madder)':'var(--turmeric)'}"/>
+      <text x="${c.profit<0?zero+8:x+w+8}" y="${y+27}" class="lbl">${lakh(c.profit)}</text>`;}).join('')}
+    <line x1="${zero}" x2="${zero}" y1="4" y2="${H-4}" style="stroke:var(--ink)"/></svg>`;
+}
+function cashSVG(A){
+  const W=640,H=260,L=112,R=14,T0=14,B=40;
+  const bs=A.path.map(p=>p.b); let lo=Math.min(0,...bs,A.buffer), hi=Math.max(...bs,A.buffer);
+  const pad=(hi-lo)*0.08||1; lo-=pad; hi+=pad;
+  const x=i=>L+(W-L-R)*i/(A.path.length-1), y=v=>T0+(H-T0-B)*(1-(v-lo)/(hi-lo));
+  const pts=A.path.map((p,i)=>`${x(i).toFixed(1)},${y(p.b).toFixed(1)}`).join(' ');
+  const li=A.path.indexOf(A.low), ticks=[lo+pad,(lo+hi)/2,hi-pad];
+  const ms=[]; A.path.forEach((p,i)=>{ const d=new Date(p.t); if(i===0||(i>=2&&d.getUTCDate()<=7)) ms.push([i,i===0?t('now'):d.toLocaleDateString(LOC[S.lang],{month:'short',timeZone:'UTC'})]); });
+  const area=`${x(0)},${y(Math.max(lo,0))} ${pts} ${x(A.path.length-1)},${y(Math.max(lo,0))}`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('p_cash'))}">
+    ${ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${y(v)+5}" class="sm" text-anchor="end" style="fill:var(--soft)">${lakh(v)}</text>`).join('')}
+    <polygon points="${area}" style="fill:var(--brand);opacity:.08"/>
+    <line x1="${L}" x2="${W-R}" y1="${y(A.buffer)}" y2="${y(A.buffer)}" style="stroke:var(--madder)" stroke-dasharray="6 5"/>
+    <text x="${W-R}" y="${y(A.buffer)-7}" class="sm" text-anchor="end" style="fill:var(--madder)">${esc(t('buffer'))}</text>
+    ${lo<0?`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--ink)"/>`:''}
+    <polyline points="${pts}" fill="none" style="stroke:var(--brand)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="${x(li)}" cy="${y(A.low.b)}" r="7" style="fill:var(--turmeric);stroke:var(--ink)" stroke-width="1.5"/>
+    ${ms.map(([i,m])=>`<text x="${x(i)}" y="${H-10}" class="sm" text-anchor="${i===0?'start':i>=A.path.length-2?'end':'middle'}" style="fill:var(--soft)">${esc(m)}</text>`).join('')}
+  </svg>`;
+}
+function monthSVG(A){
+  const W=640,H=230,L=112,R=10,T0=10,B=34, ks=A.usable, vs=ks.map(k=>A.surplus[k]);
+  let lo=Math.min(0,...vs), hi=Math.max(0,...vs); const pad=(hi-lo)*0.06||1; lo-=pad; hi+=pad;
+  const bw=(W-L-R)/ks.length, y=v=>T0+(H-T0-B)*(1-(v-lo)/(hi-lo));
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('h_month'))}">
+    ${[hi-pad,0,lo+pad].filter((v,i,a)=>a.indexOf(v)===i).map(v=>`<text x="${L-8}" y="${y(v)+5}" class="sm" text-anchor="end" style="fill:var(--soft)">${lakh(v)}</text>`).join('')}
+    ${ks.map((k,i)=>{ const v=A.surplus[k],y0=y(0),y1=y(v); return `<rect x="${L+i*bw+bw*.18}" y="${Math.min(y0,y1)}" width="${bw*.64}" height="${Math.max(1,Math.abs(y1-y0))}" rx="3" style="fill:${v<0?'var(--madder)':'var(--leaf)'}"/>
+      <text x="${L+i*bw+bw/2}" y="${H-8}" class="sm" text-anchor="middle" style="fill:var(--soft)">${esc(fMonthKey(k))}</text>`; }).join('')}
+    <line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--ink)"/></svg>`;
+}
+
+/* ================= events ================= */
+function readFile(f,cb){ const rd=new FileReader(); rd.onload=()=>cb(rd.result); rd.onerror=()=>{ S.err=t('e_read'); render(); }; rd.readAsText(f); }
+function errText(res){ if(res.error==='header') return t('e_header',{c:res.col}); if(res.error==='rows') return t('e_rows',{r:res.rows.slice(0,8).join(', ')}); if(res.error==='bankheader') return t('e_bankheader'); return t('e_empty'); }
+function wire(){
+  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ S.role=b.dataset.role; render(); window.scrollTo({top:0}); });
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); window.scrollTo({top:0}); });
+  const map={aRate:['rate',100],aTen:['tenure',1],aStress:['stress',100],aPrice:['priceFall',100],aShare:['share',100],aOpen:['open',1]};
+  for(const [id,[k,div]] of Object.entries(map)){ const el=$(id); if(!el) continue;
+    el.onchange=()=>{ const v=parseFloat(el.value); if(isNaN(v)||v<0) return; let val=v/div; if(k==='tenure') val=Math.max(1,Math.round(v)); if(k==='stress'||k==='priceFall') val=Math.min(.9,val); S.opts[k]=val; persist(); render(); const d=document.querySelector('details'); if(d) d.open=true; }; }
+  const fb=$('fBooks'); if(fb) fb.onchange=e=>{ const f=e.target.files[0]; if(!f) return; readFile(f,txt=>{ const res=rowsFromCSV(txt);
+    if(res.error){ S.err=errText(res); render(); return; }
+    Object.assign(S,{rows:res.rows,bank:null,sample:false,name:f.name.replace(/\.csv$/i,''),err:''}); S.opts.open=0; persist(); render(); }); };
+  const fk=$('fBank'); if(fk) fk.onchange=e=>{ const f=e.target.files[0]; if(!f) return; readFile(f,txt=>{ const res=bankFromAny(txt);
+    if(res.error){ S.err=errText(res); render(); return; }
+    S.bank=res.lines; S.bankFmt=res.fmt; if(res.opening!=null) S.opts.open=res.opening; S.err=''; persist(); render(); }); };
+  const rm=$('remember'); if(rm) rm.onchange=()=>{ S.remember=rm.checked; persist(); };
+  const rs=$('reset'); if(rs) rs.onclick=()=>{ S.rows=sampleRows(); S.bank=sampleBank(S.rows); Object.assign(S,{sample:true,name:'Sample FPO',remember:false,err:''}); S.opts.open=350000; persist(); render(); };
+  const pr=$('print'); if(pr) pr.onclick=()=>window.print();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{ S.lang=b.dataset.lang; try{localStorage.setItem('hisaab-lang',S.lang);}catch(e){} render(); });
+render();
+</script>
+</body>
+</html>
